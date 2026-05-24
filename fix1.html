@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps Cheat Sheet — Avinash Avhale</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #21262d;
+    --border: #30363d;
+    --green: #3fb950;
+    --green2: #56d364;
+    --yellow: #e3b341;
+    --blue: #58a6ff;
+    --purple: #bc8cff;
+    --red: #ff7b72;
+    --orange: #ffa657;
+    --white: #e6edf3;
+    --grey: #8b949e;
+    --cyan: #79c0ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .dots { display: flex; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.red { background: #ff5f57; }
+  .dot.yellow { background: #febc2e; }
+  .dot.green { background: #28c840; }
+
+  .header-title {
+    color: var(--grey);
+    font-size: 12px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .header-title span { color: var(--green); }
+
+  /* LAYOUT */
+  .container { display: flex; height: calc(100vh - 45px); }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 12px 0;
+  }
+
+  .sidebar-label {
+    color: var(--grey);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 8px 16px 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    cursor: pointer;
+    color: var(--grey);
+    font-size: 12px;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+    text-decoration: none;
+  }
+
+  .nav-item:hover { background: var(--bg3); color: var(--white); }
+  .nav-item.active { color: var(--green); border-left-color: var(--green); background: rgba(63,185,80,0.05); }
+  .nav-num { color: var(--grey); font-size: 10px; min-width: 16px; }
+
+  /* MAIN CONTENT */
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    scroll-behavior: smooth;
+  }
+
+  /* TOPIC SECTION */
+  .topic {
+    margin-bottom: 40px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .topic-header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .topic-num {
+    background: var(--green);
+    color: var(--bg);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  .topic-title { color: var(--white); font-size: 14px; font-weight: 500; }
+
+  .topic-body { padding: 20px; }
+
+  /* TERMINAL BLOCK */
+  .terminal {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin: 12px 0;
+    overflow: hidden;
+  }
+
+  .terminal-bar {
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--grey);
+  }
+
+  .terminal-bar .icon { color: var(--green); }
+
+  .terminal-code {
+    padding: 16px;
+    overflow-x: auto;
+  }
+
+  .line {
+    display: flex;
+    gap: 8px;
+    margin: 2px 0;
+    white-space: pre;
+  }
+
+  .prompt { color: var(--green); user-select: none; }
+  .cmd { color: var(--white); }
+  .comment { color: var(--grey); font-style: italic; }
+  .output { color: var(--grey); padding-left: 20px; }
+  .success { color: var(--green2); padding-left: 20px; }
+  .error-line { color: var(--red); padding-left: 20px; }
+  .kw { color: var(--purple); }
+  .str { color: var(--yellow); }
+  .fn { color: var(--blue); }
+  .var { color: var(--orange); }
+  .tag { color: var(--red); }
+  .attr { color: var(--cyan); }
+  .val { color: var(--yellow); }
+
+  /* FILE BLOCK */
+  .file-block {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin: 12px 0;
+    overflow: hidden;
+  }
+
+  .file-bar {
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .file-icon { font-size: 13px; }
+  .file-name { color: var(--yellow); font-weight: 500; }
+  .file-type { color: var(--grey); margin-left: auto; font-size: 10px; }
+
+  .file-code {
+    background: #010409;
+    padding: 16px;
+    overflow-x: auto;
+    counter-reset: line;
+  }
+
+  .file-line {
+    display: flex;
+    gap: 16px;
+    margin: 1px 0;
+    white-space: pre;
+  }
+
+  .line-num {
+    color: #3d444d;
+    user-select: none;
+    min-width: 20px;
+    text-align: right;
+    font-size: 11px;
+  }
+
+  .line-content { flex: 1; }
+
+  /* TABLE */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 12px;
+  }
+
+  .ref-table th {
+    background: var(--bg3);
+    color: var(--grey);
+    font-weight: 500;
+    padding: 8px 12px;
+    text-align: left;
+    border: 1px solid var(--border);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .ref-table td {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    color: var(--white);
+    vertical-align: top;
+  }
+
+  .ref-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .ref-table tr:hover td { background: var(--bg3); }
+
+  .cmd-cell { color: var(--green2); font-family: 'JetBrains Mono', monospace; }
+  .desc-cell { color: var(--grey); }
+
+  /* BADGES */
+  .badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+
+  .badge.git { background: rgba(255,123,114,0.2); color: var(--red); }
+  .badge.docker { background: rgba(88,166,255,0.2); color: var(--blue); }
+  .badge.actions { background: rgba(188,140,255,0.2); color: var(--purple); }
+  .badge.ansible { background: rgba(227,179,65,0.2); color: var(--yellow); }
+
+  /* SECTION LABEL */
+  .section-label {
+    color: var(--grey);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 16px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* VIVA BLOCK */
+  .viva-block {
+    background: rgba(63,185,80,0.05);
+    border: 1px solid rgba(63,185,80,0.2);
+    border-radius: 6px;
+    padding: 16px;
+    margin: 12px 0;
+  }
+
+  .viva-q {
+    color: var(--cyan);
+    font-size: 12px;
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+
+  .viva-q:first-child { margin-top: 0; }
+  .viva-a { color: var(--white); font-size: 12px; padding-left: 12px; border-left: 2px solid var(--green); }
+
+  /* CONFLICT BOX */
+  .conflict-box {
+    background: #010409;
+    border: 1px solid var(--red);
+    border-radius: 6px;
+    padding: 16px;
+    margin: 12px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  .conflict-head { color: var(--red); }
+  .conflict-main { color: var(--green2); }
+  .conflict-sep { color: var(--grey); }
+  .conflict-feat { color: var(--blue); }
+
+  /* WARNING */
+  .warn {
+    background: rgba(227,179,65,0.1);
+    border: 1px solid rgba(227,179,65,0.3);
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin: 12px 0;
+    color: var(--yellow);
+    font-size: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--grey); }
+
+  /* COPY BTN */
+  .copy-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--grey);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    cursor: pointer;
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover { background: var(--green); color: var(--bg); border-color: var(--green); }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="dots">
+    <div class="dot red"></div>
+    <div class="dot yellow"></div>
+    <div class="dot green"></div>
+  </div>
+  <div class="header-title">
+    avina@SAKEC ~ <span>DevOps Practical Cheat Sheet</span> — Roll No: 24
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-label">Topics</div>
+    <a class="nav-item active" href="#t1"><span class="nav-num">01</span> Git Init, Add, Commit</a>
+    <a class="nav-item" href="#t2"><span class="nav-num">02</span> Push to GitHub</a>
+    <a class="nav-item" href="#t3"><span class="nav-num">03</span> Branches + Merge</a>
+    <a class="nav-item" href="#t4"><span class="nav-num">04</span> Pull Request + Conflict</a>
+    <a class="nav-item" href="#t5"><span class="nav-num">05</span> GitHub Actions</a>
+    <a class="nav-item" href="#t6"><span class="nav-num">06</span> CI/CD Pipeline</a>
+    <a class="nav-item" href="#t7"><span class="nav-num">07</span> Automated Testing</a>
+    <a class="nav-item" href="#t8"><span class="nav-num">08</span> Dockerfile</a>
+    <a class="nav-item" href="#t9"><span class="nav-num">09</span> Docker Compose</a>
+    <a class="nav-item" href="#t10"><span class="nav-num">10</span> Ansible Playbook</a>
+    <div class="sidebar-label" style="margin-top:16px;">Quick Ref</div>
+    <a class="nav-item" href="#qr"><span class="nav-num">→</span> All Commands</a>
+    <a class="nav-item" href="#viva"><span class="nav-num">→</span> Viva Q&A</a>
+    <a class="nav-item" href="#mistakes"><span class="nav-num">→</span> Common Mistakes</a>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main" id="main">
+
+    <!-- TOPIC 1 -->
+    <div class="topic" id="t1">
+      <div class="topic-header">
+        <span class="topic-num">01</span>
+        <span class="topic-title">Git Init, Add, Commit</span>
+        <span class="badge git">Git</span>
+      </div>
+      <div class="topic-body">
+
+        <div class="section-label">Setup (One Time Only)</div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">$</span> git config</div>
+          <div class="terminal-code">
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git config --global user.name <span class="str">"Avinash Avhale"</span></span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git config --global user.email <span class="str">"avinash.18121@sakec.ac.in"</span></span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git config --list</span></div>
+            <div class="line success">  user.name=AviAvhale</div>
+            <div class="line success">  user.email=avinash.18121@sakec.ac.in</div>
+          </div>
+        </div>
+
+        <div class="section-label">Commands</div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">$</span> bash</div>
+          <div class="terminal-code">
+            <div class="line"><span class="comment"># Create project folder</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> mkdir myproject</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> cd myproject</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Initialize Git</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git init</span></div>
+            <div class="line success">  Initialized empty Git repository in C:/Users/avina/myproject/.git/</div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Create a file</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> echo <span class="str">"Hello World"</span> > file.txt</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Stage ALL files</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git add .</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Stage ONE specific file</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git add file.txt</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Save snapshot (commit)</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git commit -m <span class="str">"first commit"</span></span></div>
+            <div class="line success">  [master (root-commit)] first commit</div>
+            <div class="line success">  1 file changed, 1 insertion(+)</div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># See commit history</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git log</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Check what changed</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git status</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TOPIC 2 -->
+    <div class="topic" id="t2">
+      <div class="topic-header">
+        <span class="topic-num">02</span>
+        <span class="topic-title">Push to GitHub</span>
+        <span class="badge git">Git</span>
+      </div>
+      <div class="topic-body">
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">$</span> bash</div>
+          <div class="terminal-code">
+            <div class="line"><span class="comment"># Link local repo to GitHub</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git remote add origin https://github.com/AviAvhale/myproject.git</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Rename branch to main</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git branch -M main</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># First time push</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git push -u origin main</span></div>
+            <div class="line success">  * [new branch] main -> main</div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># All future pushes</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git push</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># If push fails (fetch first error)</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git pull origin main</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git push</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 3 -->
+    <div class="topic" id="t3">
+      <div class="topic-header">
+        <span class="topic-num">03</span>
+        <span class="topic-title">Branches and Merge</span>
+        <span class="badge git">Git</span>
+      </div>
+      <div class="topic-body">
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">$</span> bash</div>
+          <div class="terminal-code">
+            <div class="line"><span class="comment"># Create new branch</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git branch feature</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Switch to feature branch</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git checkout feature</span></div>
+            <div class="line success">  Switched to branch 'feature'</div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Make changes on feature branch</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> echo <span class="str">"feature change"</span> >> file.txt</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git add .</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git commit -m <span class="str">"feature branch change"</span></span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Go back to main</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git checkout main</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Merge feature into main</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git merge feature</span></div>
+            <div class="line success">  Fast-forward</div>
+            <div class="line success">  1 file changed, 1 insertion(+)</div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Push to GitHub</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git push</span></div>
+          </div>
+        </div>
+        <div class="warn">⚠️ &nbsp; <b>&gt;&gt;</b> adds to file &nbsp;|&nbsp; <b>&gt;</b> overwrites file</div>
+      </div>
+    </div>
+
+    <!-- TOPIC 4 -->
+    <div class="topic" id="t4">
+      <div class="topic-header">
+        <span class="topic-num">04</span>
+        <span class="topic-title">Pull Request + Merge Conflict</span>
+        <span class="badge git">Git</span>
+      </div>
+      <div class="topic-body">
+        <div class="section-label">Create Conflict</div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">$</span> bash</div>
+          <div class="terminal-code">
+            <div class="line"><span class="comment"># On main branch — create file</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git checkout main</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> echo <span class="str">"this is main line"</span> > conflict.txt</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git add . && git commit -m <span class="str">"main conflict file"</span></span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># On feature branch — same file, different content</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git checkout feature</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> echo <span class="str">"this is feature line"</span> > conflict.txt</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git add . && git commit -m <span class="str">"feature conflict file"</span></span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Try to merge — CONFLICT!</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git checkout main</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git merge feature</span></div>
+            <div class="line error-line">  CONFLICT (add/add): Merge conflict in conflict.txt</div>
+          </div>
+        </div>
+
+        <div class="section-label">Conflict Markers in File</div>
+        <div class="conflict-box">
+          <div class="conflict-head">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</div>
+          <div class="conflict-main">this is main line &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← YOUR version</div>
+          <div class="conflict-sep">=======</div>
+          <div class="conflict-feat">this is feature line &nbsp;&nbsp;← THEIR version</div>
+          <div class="conflict-head">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</div>
+        </div>
+
+        <div class="section-label">Resolve + Commit</div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">$</span> bash</div>
+          <div class="terminal-code">
+            <div class="line"><span class="comment"># Open file, delete markers, keep correct line, save</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> notepad conflict.txt</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Stage and commit resolution</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git add .</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git commit -m <span class="str">"resolved merge conflict"</span></span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Push feature branch for Pull Request</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git push origin feature</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">Pull Request Steps (GitHub Website)</div>
+        <div class="viva-block">
+          <div class="viva-q">1. Go to GitHub repo → Click "Pull requests" tab</div>
+          <div class="viva-q">2. Click "New pull request"</div>
+          <div class="viva-q">3. Set: base: main ← compare: feature</div>
+          <div class="viva-q">4. Click "Create pull request" → Add title → Create</div>
+          <div class="viva-q">5. Click "Merge pull request" → "Confirm merge"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 5 -->
+    <div class="topic" id="t5">
+      <div class="topic-header">
+        <span class="topic-num">05</span>
+        <span class="topic-title">GitHub Actions — Build Success Message</span>
+        <span class="badge actions">Actions</span>
+      </div>
+      <div class="topic-body">
+        <div class="section-label">Setup Commands</div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">$</span> bash</div>
+          <div class="terminal-code">
+            <div class="line"><span class="prompt">$</span><span class="cmd"> mkdir -p .github/workflows</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> notepad .github/workflows/build.yml</span></div>
+            <div class="line"><span class="comment">  # Paste YAML below, Ctrl+S, close</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git add .</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git commit -m <span class="str">"added workflow"</span></span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git push</span></div>
+            <div class="line"><span class="comment">  # Then check GitHub → Actions tab</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">build.yml</div>
+        <div class="file-block">
+          <div class="file-bar">
+            <span class="file-icon">📄</span>
+            <span class="file-name">.github/workflows/build.yml</span>
+            <span class="file-type">YAML</span>
+          </div>
+          <div class="file-code">
+            <div class="file-line"><span class="line-num">1</span><span class="line-content"><span class="kw">name</span><span style="color:#e6edf3">: </span><span class="str">Hello World</span></span></div>
+            <div class="file-line"><span class="line-num">2</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">3</span><span class="line-content"><span class="kw">on</span><span style="color:#e6edf3">:</span></span></div>
+            <div class="file-line"><span class="line-num">4</span><span class="line-content">  <span class="kw">push</span><span style="color:#e6edf3">:</span></span></div>
+            <div class="file-line"><span class="line-num">5</span><span class="line-content">  <span class="kw">workflow_dispatch</span><span style="color:#e6edf3">:</span></span></div>
+            <div class="file-line"><span class="line-num">6</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">7</span><span class="line-content"><span class="kw">jobs</span><span style="color:#e6edf3">:</span></span></div>
+            <div class="file-line"><span class="line-num">8</span><span class="line-content">  <span class="fn">hello</span><span style="color:#e6edf3">:</span></span></div>
+            <div class="file-line"><span class="line-num">9</span><span class="line-content">    <span class="kw">runs-on</span><span style="color:#e6edf3">: </span><span class="str">ubuntu-latest</span></span></div>
+            <div class="file-line"><span class="line-num">10</span><span class="line-content">    <span class="kw">steps</span><span style="color:#e6edf3">:</span></span></div>
+            <div class="file-line"><span class="line-num">11</span><span class="line-content">      <span style="color:#e6edf3">- </span><span class="kw">name</span><span style="color:#e6edf3">: </span><span class="str">Checkout code</span></span></div>
+            <div class="file-line"><span class="line-num">12</span><span class="line-content">        <span class="kw">uses</span><span style="color:#e6edf3">: </span><span class="str">actions/checkout@v4</span></span></div>
+            <div class="file-line"><span class="line-num">13</span><span class="line-content">      <span style="color:#e6edf3">- </span><span class="kw">name</span><span style="color:#e6edf3">: </span><span class="str">Say Hello</span></span></div>
+            <div class="file-line"><span class="line-num">14</span><span class="line-content">        <span class="kw">run</span><span style="color:#e6edf3">: </span><span class="str">echo "Hello, World!"</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 6 -->
+    <div class="topic" id="t6">
+      <div class="topic-header">
+        <span class="topic-num">06</span>
+        <span class="topic-title">CI/CD Pipeline — Static HTML</span>
+        <span class="badge actions">Actions</span>
+      </div>
+      <div class="topic-body">
+        <div class="section-label">Setup Commands</div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">$</span> bash</div>
+          <div class="terminal-code">
+            <div class="line"><span class="prompt">$</span><span class="cmd"> cd ~/Desktop</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> mkdir topic6 && cd topic6</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git init && code .</span></div>
+            <div class="line"><span class="comment">  # Create index.html and deploy.yml in VS Code</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git remote add origin https://github.com/AviAvhale/topic6.git</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git branch -M main</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git add .</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git commit -m <span class="str">"added html and cicd workflow"</span></span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> git push -u origin main</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">index.html</div>
+        <div class="file-block">
+          <div class="file-bar"><span class="file-icon">🌐</span><span class="file-name">index.html</span><span class="file-type">HTML</span></div>
+          <div class="file-code">
+            <div class="file-line"><span class="line-num">1</span><span class="line-content"><span class="tag">&lt;!DOCTYPE html&gt;</span></span></div>
+            <div class="file-line"><span class="line-num">2</span><span class="line-content"><span class="tag">&lt;html&gt;</span></span></div>
+            <div class="file-line"><span class="line-num">3</span><span class="line-content"><span class="tag">&lt;head&gt;&lt;title&gt;</span><span class="str">My CI/CD Page</span><span class="tag">&lt;/title&gt;&lt;/head&gt;</span></span></div>
+            <div class="file-line"><span class="line-num">4</span><span class="line-content"><span class="tag">&lt;body&gt;</span></span></div>
+            <div class="file-line"><span class="line-num">5</span><span class="line-content">  <span class="tag">&lt;h1&gt;</span><span class="str">Hello from CI/CD Pipeline!</span><span class="tag">&lt;/h1&gt;</span></span></div>
+            <div class="file-line"><span class="line-num">6</span><span class="line-content">  <span class="tag">&lt;p&gt;</span><span class="str">Student: Avinash Avhale | Roll No: 24</span><span class="tag">&lt;/p&gt;</span></span></div>
+            <div class="file-line"><span class="line-num">7</span><span class="line-content"><span class="tag">&lt;/body&gt;&lt;/html&gt;</span></span></div>
+          </div>
+        </div>
+
+        <div class="section-label">.github/workflows/deploy.yml</div>
+        <div class="file-block">
+          <div class="file-bar"><span class="file-icon">📄</span><span class="file-name">deploy.yml</span><span class="file-type">YAML</span></div>
+          <div class="file-code">
+            <div class="file-line"><span class="line-num">1</span><span class="line-content"><span class="kw">name</span>: <span class="str">Deploy Static HTML</span></span></div>
+            <div class="file-line"><span class="line-num">2</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">3</span><span class="line-content"><span class="kw">on</span>:</span></div>
+            <div class="file-line"><span class="line-num">4</span><span class="line-content">  <span class="kw">push</span>:</span></div>
+            <div class="file-line"><span class="line-num">5</span><span class="line-content">    <span class="kw">branches</span>: [ <span class="str">"main"</span> ]</span></div>
+            <div class="file-line"><span class="line-num">6</span><span class="line-content">  <span class="kw">workflow_dispatch</span>:</span></div>
+            <div class="file-line"><span class="line-num">7</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">8</span><span class="line-content"><span class="kw">jobs</span>:</span></div>
+            <div class="file-line"><span class="line-num">9</span><span class="line-content">  <span class="fn">deploy</span>:</span></div>
+            <div class="file-line"><span class="line-num">10</span><span class="line-content">    <span class="kw">runs-on</span>: <span class="str">ubuntu-latest</span></span></div>
+            <div class="file-line"><span class="line-num">11</span><span class="line-content">    <span class="kw">steps</span>:</span></div>
+            <div class="file-line"><span class="line-num">12</span><span class="line-content">      - <span class="kw">name</span>: <span class="str">Checkout code</span></span></div>
+            <div class="file-line"><span class="line-num">13</span><span class="line-content">        <span class="kw">uses</span>: <span class="str">actions/checkout@v4</span></span></div>
+            <div class="file-line"><span class="line-num">14</span><span class="line-content">      - <span class="kw">name</span>: <span class="str">Show build message</span></span></div>
+            <div class="file-line"><span class="line-num">15</span><span class="line-content">        <span class="kw">run</span>: <span class="str">echo "Building and deploying HTML page!"</span></span></div>
+            <div class="file-line"><span class="line-num">16</span><span class="line-content">      - <span class="kw">name</span>: <span class="str">Display HTML content</span></span></div>
+            <div class="file-line"><span class="line-num">17</span><span class="line-content">        <span class="kw">run</span>: <span class="str">cat index.html</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 7 -->
+    <div class="topic" id="t7">
+      <div class="topic-header">
+        <span class="topic-num">07</span>
+        <span class="topic-title">Automated Testing — GitHub Actions</span>
+        <span class="badge actions">Actions</span>
+      </div>
+      <div class="topic-body">
+        <div class="section-label">app.py</div>
+        <div class="file-block">
+          <div class="file-bar"><span class="file-icon">🐍</span><span class="file-name">app.py</span><span class="file-type">Python</span></div>
+          <div class="file-code">
+            <div class="file-line"><span class="line-num">1</span><span class="line-content"><span class="kw">def</span> <span class="fn">add</span>(a, b):</span></div>
+            <div class="file-line"><span class="line-num">2</span><span class="line-content">    <span class="kw">return</span> a + b</span></div>
+            <div class="file-line"><span class="line-num">3</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">4</span><span class="line-content"><span class="kw">def</span> <span class="fn">subtract</span>(a, b):</span></div>
+            <div class="file-line"><span class="line-num">5</span><span class="line-content">    <span class="kw">return</span> a - b</span></div>
+            <div class="file-line"><span class="line-num">6</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">7</span><span class="line-content"><span class="kw">def</span> <span class="fn">multiply</span>(a, b):</span></div>
+            <div class="file-line"><span class="line-num">8</span><span class="line-content">    <span class="kw">return</span> a * b</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">test_app.py</div>
+        <div class="file-block">
+          <div class="file-bar"><span class="file-icon">🧪</span><span class="file-name">test_app.py</span><span class="file-type">Python</span></div>
+          <div class="file-code">
+            <div class="file-line"><span class="line-num">1</span><span class="line-content"><span class="kw">from</span> <span class="var">app</span> <span class="kw">import</span> <span class="fn">add</span>, <span class="fn">subtract</span>, <span class="fn">multiply</span></span></div>
+            <div class="file-line"><span class="line-num">2</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">3</span><span class="line-content"><span class="kw">def</span> <span class="fn">test_add</span>():</span></div>
+            <div class="file-line"><span class="line-num">4</span><span class="line-content">    <span class="kw">assert</span> <span class="fn">add</span>(<span class="var">2</span>, <span class="var">3</span>) == <span class="var">5</span></span></div>
+            <div class="file-line"><span class="line-num">5</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">6</span><span class="line-content"><span class="kw">def</span> <span class="fn">test_subtract</span>():</span></div>
+            <div class="file-line"><span class="line-num">7</span><span class="line-content">    <span class="kw">assert</span> <span class="fn">subtract</span>(<span class="var">10</span>, <span class="var">4</span>) == <span class="var">6</span></span></div>
+            <div class="file-line"><span class="line-num">8</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">9</span><span class="line-content"><span class="kw">def</span> <span class="fn">test_multiply</span>():</span></div>
+            <div class="file-line"><span class="line-num">10</span><span class="line-content">    <span class="kw">assert</span> <span class="fn">multiply</span>(<span class="var">3</span>, <span class="var">4</span>) == <span class="var">12</span></span></div>
+          </div>
+        </div>
+
+        <div class="section-label">.github/workflows/test.yml</div>
+        <div class="file-block">
+          <div class="file-bar"><span class="file-icon">📄</span><span class="file-name">test.yml</span><span class="file-type">YAML</span></div>
+          <div class="file-code">
+            <div class="file-line"><span class="line-num">1</span><span class="line-content"><span class="kw">name</span>: <span class="str">Run Tests</span></span></div>
+            <div class="file-line"><span class="line-num">2</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">3</span><span class="line-content"><span class="kw">on</span>:</span></div>
+            <div class="file-line"><span class="line-num">4</span><span class="line-content">  <span class="kw">push</span>:</span></div>
+            <div class="file-line"><span class="line-num">5</span><span class="line-content">    <span class="kw">branches</span>: [ <span class="str">"main"</span> ]</span></div>
+            <div class="file-line"><span class="line-num">6</span><span class="line-content">  <span class="kw">workflow_dispatch</span>:</span></div>
+            <div class="file-line"><span class="line-num">7</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">8</span><span class="line-content"><span class="kw">jobs</span>:</span></div>
+            <div class="file-line"><span class="line-num">9</span><span class="line-content">  <span class="fn">test</span>:</span></div>
+            <div class="file-line"><span class="line-num">10</span><span class="line-content">    <span class="kw">runs-on</span>: <span class="str">ubuntu-latest</span></span></div>
+            <div class="file-line"><span class="line-num">11</span><span class="line-content">    <span class="kw">steps</span>:</span></div>
+            <div class="file-line"><span class="line-num">12</span><span class="line-content">      - <span class="kw">name</span>: <span class="str">Checkout code</span></span></div>
+            <div class="file-line"><span class="line-num">13</span><span class="line-content">        <span class="kw">uses</span>: <span class="str">actions/checkout@v4</span></span></div>
+            <div class="file-line"><span class="line-num">14</span><span class="line-content">      - <span class="kw">name</span>: <span class="str">Setup Python</span></span></div>
+            <div class="file-line"><span class="line-num">15</span><span class="line-content">        <span class="kw">uses</span>: <span class="str">actions/setup-python@v5</span></span></div>
+            <div class="file-line"><span class="line-num">16</span><span class="line-content">        <span class="kw">with</span>:</span></div>
+            <div class="file-line"><span class="line-num">17</span><span class="line-content">          <span class="kw">python-version</span>: <span class="str">'3.11'</span></span></div>
+            <div class="file-line"><span class="line-num">18</span><span class="line-content">      - <span class="kw">name</span>: <span class="str">Install pytest</span></span></div>
+            <div class="file-line"><span class="line-num">19</span><span class="line-content">        <span class="kw">run</span>: <span class="str">pip install pytest</span></span></div>
+            <div class="file-line"><span class="line-num">20</span><span class="line-content">      - <span class="kw">name</span>: <span class="str">Run tests</span></span></div>
+            <div class="file-line"><span class="line-num">21</span><span class="line-content">        <span class="kw">run</span>: <span class="str">pytest test_app.py -v</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 8 -->
+    <div class="topic" id="t8">
+      <div class="topic-header">
+        <span class="topic-num">08</span>
+        <span class="topic-title">Dockerfile + Docker Image</span>
+        <span class="badge docker">Docker</span>
+      </div>
+      <div class="topic-body">
+        <div class="section-label">app.py</div>
+        <div class="file-block">
+          <div class="file-bar"><span class="file-icon">🐍</span><span class="file-name">app.py</span><span class="file-type">Python/Flask</span></div>
+          <div class="file-code">
+            <div class="file-line"><span class="line-num">1</span><span class="line-content"><span class="kw">from</span> <span class="var">flask</span> <span class="kw">import</span> <span class="fn">Flask</span></span></div>
+            <div class="file-line"><span class="line-num">2</span><span class="line-content"><span class="var">app</span> = <span class="fn">Flask</span>(__name__)</span></div>
+            <div class="file-line"><span class="line-num">3</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">4</span><span class="line-content">@app.<span class="fn">route</span>(<span class="str">'/'</span>)</span></div>
+            <div class="file-line"><span class="line-num">5</span><span class="line-content"><span class="kw">def</span> <span class="fn">home</span>():</span></div>
+            <div class="file-line"><span class="line-num">6</span><span class="line-content">    <span class="kw">return</span> <span class="str">'''</span></span></div>
+            <div class="file-line"><span class="line-num">7</span><span class="line-content">    <span class="str">&lt;h1&gt;Hello from Docker!&lt;/h1&gt;</span></span></div>
+            <div class="file-line"><span class="line-num">8</span><span class="line-content">    <span class="str">&lt;p&gt;Student: Avinash Avhale | Roll No: 24&lt;/p&gt;</span></span></div>
+            <div class="file-line"><span class="line-num">9</span><span class="line-content">    <span class="str">'''</span></span></div>
+            <div class="file-line"><span class="line-num">10</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">11</span><span class="line-content"><span class="kw">if</span> __name__ == <span class="str">'__main__'</span>:</span></div>
+            <div class="file-line"><span class="line-num">12</span><span class="line-content">    app.<span class="fn">run</span>(host=<span class="str">'0.0.0.0'</span>, port=<span class="var">5000</span>, debug=<span class="kw">True</span>)</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">requirements.txt</div>
+        <div class="file-block">
+          <div class="file-bar"><span class="file-icon">📦</span><span class="file-name">requirements.txt</span></div>
+          <div class="file-code">
+            <div class="file-line"><span class="line-num">1</span><span class="line-content"><span class="str">flask</span></span></div>
+          </div>
+        </div>
+
+        <div class="section-label">Dockerfile (NO extension!)</div>
+        <div class="file-block">
+          <div class="file-bar"><span class="file-icon">🐳</span><span class="file-name">Dockerfile</span><span class="file-type">No extension!</span></div>
+          <div class="file-code">
+            <div class="file-line"><span class="line-num">1</span><span class="line-content"><span class="kw">FROM</span> <span class="str">python:3.9</span></span></div>
+            <div class="file-line"><span class="line-num">2</span><span class="line-content"><span class="kw">WORKDIR</span> <span class="str">/app</span></span></div>
+            <div class="file-line"><span class="line-num">3</span><span class="line-content"><span class="kw">COPY</span> <span class="str">requirements.txt .</span></span></div>
+            <div class="file-line"><span class="line-num">4</span><span class="line-content"><span class="kw">RUN</span> <span class="str">pip install -r requirements.txt</span></span></div>
+            <div class="file-line"><span class="line-num">5</span><span class="line-content"><span class="kw">COPY</span> <span class="str">. .</span></span></div>
+            <div class="file-line"><span class="line-num">6</span><span class="line-content"><span class="kw">CMD</span> [<span class="str">"python"</span>, <span class="str">"app.py"</span>]</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">Commands</div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">$</span> bash</div>
+          <div class="terminal-code">
+            <div class="line"><span class="comment"># Build image (space before dot!)</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> docker build -t myapp .</span></div>
+            <div class="line success">  Successfully tagged myapp:latest</div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Run container</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> docker run -p 5000:5000 myapp</span></div>
+            <div class="line success">  * Running on http://127.0.0.1:5000</div>
+            <div class="line"><span class="comment">  # Open browser → http://localhost:5000</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># List images</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> docker images</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># List running containers</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> docker ps</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Delete ALL containers</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> docker rm -f $(docker ps -aq)</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Delete image</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> docker rmi myapp</span></div>
+          </div>
+        </div>
+        <div class="warn">⚠️ &nbsp; Docker Desktop must be running before any docker command!</div>
+      </div>
+    </div>
+
+    <!-- TOPIC 9 -->
+    <div class="topic" id="t9">
+      <div class="topic-header">
+        <span class="topic-num">09</span>
+        <span class="topic-title">Docker Compose — Web + Database</span>
+        <span class="badge docker">Docker</span>
+      </div>
+      <div class="topic-body">
+        <div class="warn">⚠️ &nbsp; app.py, requirements.txt, Dockerfile = same as Topic 8!</div>
+
+        <div class="section-label">docker-compose.yml</div>
+        <div class="file-block">
+          <div class="file-bar"><span class="file-icon">🐳</span><span class="file-name">docker-compose.yml</span><span class="file-type">YAML</span></div>
+          <div class="file-code">
+            <div class="file-line"><span class="line-num">1</span><span class="line-content"><span class="kw">version</span>: <span class="str">'3'</span></span></div>
+            <div class="file-line"><span class="line-num">2</span><span class="line-content"><span class="kw">services</span>:</span></div>
+            <div class="file-line"><span class="line-num">3</span><span class="line-content">  <span class="fn">web</span>:</span></div>
+            <div class="file-line"><span class="line-num">4</span><span class="line-content">    <span class="kw">build</span>: <span class="str">.</span></span></div>
+            <div class="file-line"><span class="line-num">5</span><span class="line-content">    <span class="kw">ports</span>:</span></div>
+            <div class="file-line"><span class="line-num">6</span><span class="line-content">      - <span class="str">"5000:5000"</span></span></div>
+            <div class="file-line"><span class="line-num">7</span><span class="line-content">  <span class="fn">db</span>:</span></div>
+            <div class="file-line"><span class="line-num">8</span><span class="line-content">    <span class="kw">image</span>: <span class="str">mysql</span></span></div>
+            <div class="file-line"><span class="line-num">9</span><span class="line-content">    <span class="kw">environment</span>:</span></div>
+            <div class="file-line"><span class="line-num">10</span><span class="line-content">      <span class="kw">MYSQL_ROOT_PASSWORD</span>: <span class="str">root123</span></span></div>
+          </div>
+        </div>
+
+        <div class="section-label">Commands</div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">$</span> bash</div>
+          <div class="terminal-code">
+            <div class="line"><span class="comment"># Start ALL containers together</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> docker-compose up</span></div>
+            <div class="line success">  Container topic-9-web-1  Created</div>
+            <div class="line success">  Container topic-9-db-1   Created</div>
+            <div class="line"><span class="comment">  # Open browser → http://localhost:5000</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># In NEW terminal — see both containers</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> docker ps</span></div>
+            <div class="line success">  topic-9-web-1   python app.py   5000:5000   Up</div>
+            <div class="line success">  topic-9-db-1    mysql           3306/tcp    Up</div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Stop everything</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> docker-compose down</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 10 -->
+    <div class="topic" id="t10">
+      <div class="topic-header">
+        <span class="topic-num">10</span>
+        <span class="topic-title">Ansible Playbook — Install Nginx</span>
+        <span class="badge ansible">Ansible</span>
+      </div>
+      <div class="topic-body">
+        <div class="section-label">Setup (CMD or Git Bash)</div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">$</span> cmd / bash</div>
+          <div class="terminal-code">
+            <div class="line"><span class="comment"># Pull Ubuntu image</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> docker pull ubuntu</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Enter Linux container (interactive mode)</span></div>
+            <div class="line"><span class="prompt">$</span><span class="cmd"> docker run -it ubuntu bash</span></div>
+            <div class="line success">  root@3e8ffe61191a:/#</div>
+          </div>
+        </div>
+
+        <div class="section-label">Inside Ubuntu Container</div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">#</span> ubuntu container</div>
+          <div class="terminal-code">
+            <div class="line"><span class="comment"># Update packages</span></div>
+            <div class="line"><span class="prompt">#</span><span class="cmd"> apt update</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Install Ansible</span></div>
+            <div class="line"><span class="prompt">#</span><span class="cmd"> apt install ansible -y</span></div>
+            <div class="line success">  Setting up ansible (13.1.0) ...</div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Create project folder</span></div>
+            <div class="line"><span class="prompt">#</span><span class="cmd"> mkdir ansible-demo && cd ansible-demo</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment"># Create playbook file</span></div>
+            <div class="line"><span class="prompt">#</span><span class="cmd"> cat > playbook.yml &lt;&lt; 'EOF'</span></div>
+            <div class="line"><span class="comment">  # Paste YAML below, press Enter, type EOF, press Enter</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">playbook.yml</div>
+        <div class="file-block">
+          <div class="file-bar"><span class="file-icon">📋</span><span class="file-name">playbook.yml</span><span class="file-type">YAML/Ansible</span></div>
+          <div class="file-code">
+            <div class="file-line"><span class="line-num">1</span><span class="line-content"><span class="str">---</span></span></div>
+            <div class="file-line"><span class="line-num">2</span><span class="line-content">- <span class="kw">hosts</span>: <span class="str">localhost</span></span></div>
+            <div class="file-line"><span class="line-num">3</span><span class="line-content">  <span class="kw">connection</span>: <span class="str">local</span></span></div>
+            <div class="file-line"><span class="line-num">4</span><span class="line-content">  <span class="kw">become</span>: <span class="var">yes</span></span></div>
+            <div class="file-line"><span class="line-num">5</span><span class="line-content">  <span class="kw">tasks</span>:</span></div>
+            <div class="file-line"><span class="line-num">6</span><span class="line-content">    - <span class="kw">name</span>: <span class="str">Update apt cache</span></span></div>
+            <div class="file-line"><span class="line-num">7</span><span class="line-content">      <span class="fn">apt</span>:</span></div>
+            <div class="file-line"><span class="line-num">8</span><span class="line-content">        <span class="kw">update_cache</span>: <span class="var">yes</span></span></div>
+            <div class="file-line"><span class="line-num">9</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">10</span><span class="line-content">    - <span class="kw">name</span>: <span class="str">Install nginx</span></span></div>
+            <div class="file-line"><span class="line-num">11</span><span class="line-content">      <span class="fn">apt</span>:</span></div>
+            <div class="file-line"><span class="line-num">12</span><span class="line-content">        <span class="kw">name</span>: <span class="str">nginx</span></span></div>
+            <div class="file-line"><span class="line-num">13</span><span class="line-content">        <span class="kw">state</span>: <span class="str">present</span></span></div>
+            <div class="file-line"><span class="line-num">14</span><span class="line-content"></span></div>
+            <div class="file-line"><span class="line-num">15</span><span class="line-content">    - <span class="kw">name</span>: <span class="str">Start nginx</span></span></div>
+            <div class="file-line"><span class="line-num">16</span><span class="line-content">      <span class="fn">service</span>:</span></div>
+            <div class="file-line"><span class="line-num">17</span><span class="line-content">        <span class="kw">name</span>: <span class="str">nginx</span></span></div>
+            <div class="file-line"><span class="line-num">18</span><span class="line-content">        <span class="kw">state</span>: <span class="str">started</span></span></div>
+          </div>
+        </div>
+
+        <div class="section-label">Run Playbook</div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">#</span> ubuntu container</div>
+          <div class="terminal-code">
+            <div class="line"><span class="prompt">#</span><span class="cmd"> ansible-playbook playbook.yml</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line success">  TASK [Gathering Facts] ******* ok: [localhost]</div>
+            <div class="line success">  TASK [Update apt cache] ****** ok: [localhost]</div>
+            <div class="line success">  TASK [Install nginx] ********* changed: [localhost]</div>
+            <div class="line success">  TASK [Start nginx] *********** changed: [localhost]</div>
+            <div class="line">&nbsp;</div>
+            <div class="line success">  PLAY RECAP</div>
+            <div class="line success">  localhost : ok=4  changed=2  failed=0 ✅</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK REFERENCE -->
+    <div class="topic" id="qr">
+      <div class="topic-header">
+        <span class="topic-num">→</span>
+        <span class="topic-title">Quick Reference — All Commands</span>
+      </div>
+      <div class="topic-body">
+        <div class="section-label">Git</div>
+        <table class="ref-table">
+          <tr><th>Command</th><th>What it does</th></tr>
+          <tr><td class="cmd-cell">git init</td><td class="desc-cell">Initialize repo</td></tr>
+          <tr><td class="cmd-cell">git add .</td><td class="desc-cell">Stage all files</td></tr>
+          <tr><td class="cmd-cell">git add filename</td><td class="desc-cell">Stage one file</td></tr>
+          <tr><td class="cmd-cell">git commit -m "msg"</td><td class="desc-cell">Save snapshot</td></tr>
+          <tr><td class="cmd-cell">git push</td><td class="desc-cell">Upload to GitHub</td></tr>
+          <tr><td class="cmd-cell">git push -u origin main</td><td class="desc-cell">First time push</td></tr>
+          <tr><td class="cmd-cell">git pull origin main</td><td class="desc-cell">Download from GitHub</td></tr>
+          <tr><td class="cmd-cell">git branch feature</td><td class="desc-cell">Create branch</td></tr>
+          <tr><td class="cmd-cell">git checkout feature</td><td class="desc-cell">Switch branch</td></tr>
+          <tr><td class="cmd-cell">git merge feature</td><td class="desc-cell">Merge branch into current</td></tr>
+          <tr><td class="cmd-cell">git log</td><td class="desc-cell">View commit history</td></tr>
+          <tr><td class="cmd-cell">git status</td><td class="desc-cell">Check what changed</td></tr>
+          <tr><td class="cmd-cell">git remote add origin URL</td><td class="desc-cell">Link to GitHub repo</td></tr>
+        </table>
+
+        <div class="section-label">Docker</div>
+        <table class="ref-table">
+          <tr><th>Command</th><th>What it does</th></tr>
+          <tr><td class="cmd-cell">docker build -t myapp .</td><td class="desc-cell">Build image from Dockerfile</td></tr>
+          <tr><td class="cmd-cell">docker run -p 5000:5000 myapp</td><td class="desc-cell">Run container on port 5000</td></tr>
+          <tr><td class="cmd-cell">docker run -it ubuntu bash</td><td class="desc-cell">Enter Ubuntu container interactively</td></tr>
+          <tr><td class="cmd-cell">docker images</td><td class="desc-cell">List all images</td></tr>
+          <tr><td class="cmd-cell">docker ps</td><td class="desc-cell">List running containers</td></tr>
+          <tr><td class="cmd-cell">docker ps -a</td><td class="desc-cell">List ALL containers</td></tr>
+          <tr><td class="cmd-cell">docker rmi myapp</td><td class="desc-cell">Delete image</td></tr>
+          <tr><td class="cmd-cell">docker rm -f $(docker ps -aq)</td><td class="desc-cell">Delete ALL containers</td></tr>
+          <tr><td class="cmd-cell">docker pull ubuntu</td><td class="desc-cell">Download Ubuntu image</td></tr>
+          <tr><td class="cmd-cell">docker-compose up</td><td class="desc-cell">Start all services</td></tr>
+          <tr><td class="cmd-cell">docker-compose down</td><td class="desc-cell">Stop all services</td></tr>
+        </table>
+
+        <div class="section-label">Ansible</div>
+        <table class="ref-table">
+          <tr><th>Command</th><th>What it does</th></tr>
+          <tr><td class="cmd-cell">apt install ansible -y</td><td class="desc-cell">Install Ansible</td></tr>
+          <tr><td class="cmd-cell">ansible-playbook playbook.yml</td><td class="desc-cell">Run the playbook</td></tr>
+          <tr><td class="cmd-cell">ansible --version</td><td class="desc-cell">Check Ansible version</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIVA -->
+    <div class="topic" id="viva">
+      <div class="topic-header">
+        <span class="topic-num">→</span>
+        <span class="topic-title">Viva Q&A — All Topics</span>
+      </div>
+      <div class="topic-body">
+        <div class="section-label">Git</div>
+        <div class="viva-block">
+          <div class="viva-q">Q: What is Git?</div>
+          <div class="viva-a">Distributed version control system to track changes in source code</div>
+          <div class="viva-q">Q: Difference between git add and git commit?</div>
+          <div class="viva-a">git add stages files (prepares for photo), git commit saves permanently (clicks photo)</div>
+          <div class="viva-q">Q: What is HEAD?</div>
+          <div class="viva-a">Pointer that points to your latest/current commit</div>
+          <div class="viva-q">Q: What is a branch?</div>
+          <div class="viva-a">Independent copy of code to work without affecting main branch</div>
+          <div class="viva-q">Q: What is a merge conflict?</div>
+          <div class="viva-a">When two branches edit the same line differently and Git cannot auto-merge</div>
+          <div class="viva-q">Q: What is a Pull Request?</div>
+          <div class="viva-a">A request on GitHub to review and merge one branch into another before it goes into main</div>
+          <div class="viva-q">Q: What is origin?</div>
+          <div class="viva-a">Default nickname for your GitHub repository URL</div>
+        </div>
+
+        <div class="section-label">GitHub Actions</div>
+        <div class="viva-block">
+          <div class="viva-q">Q: What is GitHub Actions?</div>
+          <div class="viva-a">A CI/CD automation tool built into GitHub that runs workflows automatically on events like push</div>
+          <div class="viva-q">Q: What is CI/CD?</div>
+          <div class="viva-a">CI = auto build and test on every push. CD = auto deploy after successful build</div>
+          <div class="viva-q">Q: What is on: push?</div>
+          <div class="viva-a">Trigger — runs workflow every time code is pushed to the repository</div>
+          <div class="viva-q">Q: What is workflow_dispatch?</div>
+          <div class="viva-a">Allows running the workflow manually from GitHub website using a button</div>
+          <div class="viva-q">Q: What is runs-on: ubuntu-latest?</div>
+          <div class="viva-a">GitHub creates a temporary Ubuntu machine to run the job</div>
+          <div class="viva-q">Q: What is pytest?</div>
+          <div class="viva-a">Python testing framework that finds and runs test functions automatically</div>
+        </div>
+
+        <div class="section-label">Docker</div>
+        <div class="viva-block">
+          <div class="viva-q">Q: What is Docker?</div>
+          <div class="viva-a">Platform to run apps in isolated containers that work identically on any machine</div>
+          <div class="viva-q">Q: Difference between image and container?</div>
+          <div class="viva-a">Image is a static template (blueprint), container is a running instance of that image</div>
+          <div class="viva-q">Q: What is Dockerfile?</div>
+          <div class="viva-a">Text file with step-by-step instructions to build a Docker image</div>
+          <div class="viva-q">Q: What does -p 5000:5000 mean?</div>
+          <div class="viva-a">Map laptop port 5000 to container port 5000 so browser can access it</div>
+          <div class="viva-q">Q: What is Docker Compose?</div>
+          <div class="viva-a">Tool to define and run multiple Docker containers together using a YAML file</div>
+          <div class="viva-q">Q: Why use Docker?</div>
+          <div class="viva-a">Eliminates "works on my machine" problem — same container runs identically everywhere</div>
+        </div>
+
+        <div class="section-label">Ansible</div>
+        <div class="viva-block">
+          <div class="viva-q">Q: What is Ansible?</div>
+          <div class="viva-a">Open-source automation tool for configuration management and server provisioning</div>
+          <div class="viva-q">Q: What is a playbook?</div>
+          <div class="viva-a">YAML file defining tasks to run on managed machines automatically</div>
+          <div class="viva-q">Q: What is agentless?</div>
+          <div class="viva-a">No software needed on target machines — Ansible only uses SSH to connect</div>
+          <div class="viva-q">Q: What does become: yes do?</div>
+          <div class="viva-a">Run all tasks with sudo/root privileges</div>
+          <div class="viva-q">Q: What is idempotent?</div>
+          <div class="viva-a">Running playbook multiple times gives same result — safe to run again without breaking anything</div>
+          <div class="viva-q">Q: Difference between ok and changed in output?</div>
+          <div class="viva-a">ok = task ran, no change needed. changed = task ran and made a change on the system</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMON MISTAKES -->
+    <div class="topic" id="mistakes">
+      <div class="topic-header">
+        <span class="topic-num">→</span>
+        <span class="topic-title">Common Mistakes to Avoid</span>
+      </div>
+      <div class="topic-body">
+        <div class="terminal">
+          <div class="terminal-bar"><span class="icon">⚠️</span> mistakes</div>
+          <div class="terminal-code">
+            <div class="line"><span class="comment"># ❌ WRONG → ✅ CORRECT</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="error-line">git add.</span>  <span class="comment">→</span>  <span class="success">git add .  (space before dot!)</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="error-line">docker build -t myapp.</span>  <span class="comment">→</span>  <span class="success">docker build -t myapp .  (space before dot!)</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="error-line">form flask import Flask</span>  <span class="comment">→</span>  <span class="success">from flask import Flask  (from not form!)</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="error-line">git init in home folder</span>  <span class="comment">→</span>  <span class="success">cd myproject FIRST then git init</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="error-line">Typing YAML manually</span>  <span class="comment">→</span>  <span class="success">ALWAYS copy paste YAML (spaces matter!)</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="error-line">Dockerfile.txt</span>  <span class="comment">→</span>  <span class="success">Dockerfile  (NO extension!)</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="error-line">docker command fails</span>  <span class="comment">→</span>  <span class="success">Start Docker Desktop first!</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="error-line">git push fails</span>  <span class="comment">→</span>  <span class="success">git pull origin main first, then git push</span></div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top: 32px; padding: 24px; border: 1px solid var(--green); border-radius: 6px; background: rgba(63,185,80,0.05);">
+          <div style="color: var(--green); font-size: 18px; font-weight: 700; margin-bottom: 8px;">💪 Best of luck Avi!</div>
+          <div style="color: var(--grey); font-size: 12px;">Avinash Avhale | Roll No: 24 | TY9-A | SAKEC</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Highlight active nav item on scroll
+  const sections = document.querySelectorAll('.topic');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navItems.forEach(n => n.classList.remove('active'));
+        const id = entry.target.id;
+        const active = document.querySelector(`.nav-item[href="#${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
